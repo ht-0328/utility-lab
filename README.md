@@ -33,6 +33,10 @@
 *   **拡張性:** 将来的に外部APIやS3、GitHub Issues等へ保存先を切り替えやすいよう、保存処理は分離して実装されています。
 
 ### サンプル画面の開き方
+以下のURLからGitHub Pages上で直接サンプル画面を確認できます。
+[https://ht-0328.github.io/utility-lab/mock-pages/sample.html](https://ht-0328.github.io/utility-lab/mock-pages/sample.html)
+
+**ローカルで確認する場合:**
 1. リポジトリをクローンまたはダウンロードします。
 2. ブラウザで `mock-pages/sample.html` を直接開くか、ローカルサーバー経由でアクセスしてください（例: VS CodeのLive Server拡張など）。
 3. 画面右上のパネルから「+ 追加」ボタンを押すか、付箋一覧を操作して機能を試すことができます。
