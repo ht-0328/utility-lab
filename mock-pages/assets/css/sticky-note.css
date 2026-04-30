@@ -38,20 +38,48 @@
     border-radius: 2px;
 }
 
-.sticky-note-title {
+.sticky-note-section {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+    word-wrap: break-word; /* 長いテキストやURLの折り返し */
+    overflow-wrap: break-word; /* 長いテキストやURLの折り返し (最新ブラウザ用) */
+}
+
+/* 最後のセクションは区切り線を消す（必要に応じて） */
+.sticky-note-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.sticky-note-section-title {
     font-weight: bold;
-    margin-bottom: 5px;
+    font-size: 12px;
+    color: #444;
+    margin-bottom: 4px;
+}
+
+.sticky-note-author {
+    font-size: 13px;
+    color: #333;
+}
+
+.sticky-note-title {
+    font-size: 14px;
+    font-weight: normal; /* セクションタイトルがあるので本文はnormalに */
 }
 
 .sticky-note-body {
     white-space: pre-wrap;
-    margin-bottom: 10px;
+    font-size: 13px;
 }
 
 .sticky-note-meta {
     font-size: 11px;
     color: #666;
     text-align: right;
+    margin-top: 10px;
 }
 
 .sticky-note-actions {
@@ -204,14 +232,13 @@
 
 .sticky-note-links {
     font-size: 12px;
-    margin-bottom: 10px;
 }
 
 .sticky-note-link {
     display: block;
     color: #0052cc;
     text-decoration: none;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
 }
 .sticky-note-link:hover {
     text-decoration: underline;

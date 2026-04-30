@@ -33,7 +33,9 @@ export function renderStickyNote(note, onEdit, onDragStart) {
 
     let linksHtml = '';
     if (note.links && note.links.length > 0) {
-        linksHtml = '<div class="sticky-note-links">';
+        // 【参考URL】が存在する場合のみ表示
+        linksHtml = '<div class="sticky-note-section sticky-note-links">';
+        linksHtml += '<div class="sticky-note-section-title">【参考URL】</div>';
         note.links.forEach(link => {
             if (link.title && link.url) {
                 linksHtml += `<a href="${escapeHtml(link.url)}" target="_blank" class="sticky-note-link" rel="noopener noreferrer">${escapeHtml(link.title)}</a>`;
@@ -56,17 +58,27 @@ export function renderStickyNote(note, onEdit, onDragStart) {
         repliesHtml += '</div>';
     }
 
+    // 指摘者、箇所、内容、参考URLなどを見出し付きのセクションで構成
     el.innerHTML = `
         <div class="sticky-note-header">
             <span class="sticky-note-type">${escapeHtml(typeObj.label)}</span>
             <span class="sticky-note-status">${escapeHtml(statusObj.label)}</span>
         </div>
-        <div class="sticky-note-title">${escapeHtml(note.title || '(無題)')}</div>
-        <div class="sticky-note-body">${escapeHtml(note.body)}</div>
+        <div class="sticky-note-section">
+            <div class="sticky-note-section-title">【指摘者/記載者】</div>
+            <div class="sticky-note-author">${escapeHtml(note.author || '名無し')}</div>
+        </div>
+        <div class="sticky-note-section">
+            <div class="sticky-note-section-title">【指摘箇所】</div>
+            <div class="sticky-note-title">${escapeHtml(note.title || '(無題)')}</div>
+        </div>
+        <div class="sticky-note-section">
+            <div class="sticky-note-section-title">【指摘内容】</div>
+            <div class="sticky-note-body">${escapeHtml(note.body)}</div>
+        </div>
         ${linksHtml}
         ${repliesHtml}
         <div class="sticky-note-meta">
-            ${escapeHtml(note.author)}<br>
             ${formatDate(note.updatedAt)}
         </div>
         <div class="sticky-note-actions">
