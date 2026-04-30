@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サンプルダッシュボード - 付箋機能テスト</title>
+    <!-- モック用基本スタイル -->
+    <link rel="stylesheet" href="assets/css/mock.css">
+    <!-- 付箋機能用スタイル -->
+    <link rel="stylesheet" href="assets/css/sticky-note.css">
+</head>
+<body>
+    <div class="header">
+        社内業務システム - ダッシュボード
+    </div>
+
+    <div class="container">
+        <h2>未処理タスク一覧</h2>
+        <p>以下のタスクの確認と承認をお願いします。</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>申請ID</th>
+                        <th>申請日</th>
+                        <th>申請者</th>
+                        <th>カテゴリ</th>
+                        <th>ステータス</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>APP-2023-001</td>
+                        <td>2023-10-01</td>
+                        <td>山田 太郎</td>
+                        <td>経費精算</td>
+                        <td>承認待ち</td>
+                    </tr>
+                    <tr>
+                        <td>APP-2023-002</td>
+                        <td>2023-10-02</td>
+                        <td>鈴木 花子</td>
+                        <td>有給申請</td>
+                        <td>差し戻し</td>
+                    </tr>
+                    <tr>
+                        <td>APP-2023-003</td>
+                        <td>2023-10-05</td>
+                        <td>佐藤 次郎</td>
+                        <td>備品購入</td>
+                        <td>承認待ち</td>
+                    </tr>
+                    <tr>
+                        <td>APP-2023-004</td>
+                        <td>2023-10-10</td>
+                        <td>田中 三郎</td>
+                        <td>経費精算</td>
+                        <td>処理中</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
+            <h3>最近のシステムお知らせ</h3>
+            <ul>
+                <li>2023/10/15: システムメンテナンスのお知らせ (10/20 02:00-05:00)</li>
+                <li>2023/10/01: 経費精算の新しいフォーマットが適用されました</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 100px; text-align: center; color: #888; font-size: 14px;">
+            ※この画面は付箋レビュー機能のテスト用モック画面です。
+        </div>
+    </div>
+
+    <!-- 付箋スクリプトの読み込み (type="module"が必須) -->
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

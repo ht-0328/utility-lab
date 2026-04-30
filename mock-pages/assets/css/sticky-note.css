@@ -1,0 +1,234 @@
+/* sticky-note.css */
+
+/* 付箋本体 */
+.sticky-note {
+    position: absolute;
+    width: 250px;
+    background-color: #fffacd;
+    border: 1px solid #e6e600;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    padding: 10px;
+    cursor: move;
+    z-index: 1000;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.sticky-note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 5px;
+}
+
+.sticky-note-type {
+    font-weight: bold;
+    padding: 2px 4px;
+    border-radius: 2px;
+    color: white;
+}
+
+.sticky-note-status {
+    font-size: 11px;
+    background-color: #e0e0e0;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+.sticky-note-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.sticky-note-body {
+    white-space: pre-wrap;
+    margin-bottom: 10px;
+}
+
+.sticky-note-meta {
+    font-size: 11px;
+    color: #666;
+    text-align: right;
+}
+
+.sticky-note-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.sticky-note-actions button {
+    background: none;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background-color: white;
+}
+
+/* 種類ごとの色 */
+.note-type-qa { background-color: #007bff; }
+.note-type-review { background-color: #28a745; }
+.note-type-memo { background-color: #6c757d; }
+.note-type-fix { background-color: #dc3545; }
+.note-type-spec { background-color: #17a2b8; }
+.note-type-design { background-color: #fd7e14; }
+.note-type-pending { background-color: #ffc107; color: black; }
+
+/* パネル (一覧) */
+.sticky-note-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 2000;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+}
+
+.sticky-note-panel-header {
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px 5px 0 0;
+}
+
+.sticky-note-panel-body {
+    padding: 10px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.sticky-note-list-item {
+    border: 1px solid #eee;
+    padding: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.sticky-note-list-item:hover {
+    background-color: #f1f1f1;
+}
+
+.sticky-note-panel-actions {
+    padding: 10px;
+    border-top: 1px solid #ccc;
+    background-color: #f8f9fa;
+    border-radius: 0 0 5px 5px;
+}
+
+.sticky-note-panel-actions button {
+    width: 100%;
+    margin-bottom: 5px;
+    padding: 5px;
+}
+
+/* モーダル (作成・編集) */
+.sticky-note-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 3000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sticky-note-modal {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.sticky-note-modal h3 {
+    margin-top: 0;
+}
+
+.sticky-note-form-group {
+    margin-bottom: 12px;
+}
+
+.sticky-note-form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.sticky-note-form-group input[type="text"],
+.sticky-note-form-group select,
+.sticky-note-form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.sticky-note-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.sticky-note-btn {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.sticky-note-btn-primary {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.sticky-note-links {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.sticky-note-link {
+    display: block;
+    color: #0052cc;
+    text-decoration: none;
+    margin-bottom: 2px;
+}
+.sticky-note-link:hover {
+    text-decoration: underline;
+}
+
+.sticky-note-replies {
+    border-top: 1px dashed #ccc;
+    padding-top: 5px;
+    margin-bottom: 10px;
+}
+.sticky-note-reply {
+    font-size: 12px;
+    background-color: rgba(255,255,255,0.5);
+    padding: 4px;
+    margin-bottom: 4px;
+    border-radius: 3px;
+}
+.sticky-note-reply-author {
+    font-weight: bold;
+}
