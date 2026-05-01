@@ -1,5 +1,8 @@
 // drag.js
 import { store } from './store.js';
+import { getAnchorInfo } from './anchor.js';
+import { calculateRelativePosition } from './position.js';
+import { findAnchorElement } from './anchor.js';
 
 let isDragging = false;
 let currentDragNoteId = null;
@@ -60,7 +63,31 @@ export function endDrag() {
     const x = parseInt(currentDragElement.style.left, 10);
     const y = parseInt(currentDragElement.style.top, 10);
 
-    store.updateNote(currentDragNoteId, { x, y });
+    // ドラッグ要素の中心座標でアンカーを判定する
+    const rect = currentDragElement.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const anchorInfo = getAnchorInfo(centerX, centerY, x, y);
+    const targetElement = findAnchorElement(anchorInfo);
+    const { anchor_x_ratio, anchor_y_ratio } = calculateRelativePosition(targetElement, x, y);
+
+    const updatedData = {
+        x,
+        y,
+        anchor_selector: anchorInfo.anchor_selector,
+        anchor_css_path: anchorInfo.anchor_css_path,
+        anchor_tag_name: anchorInfo.anchor_tag_name,
+        anchor_id: anchorInfo.anchor_id,
+        anchor_class_names: anchorInfo.anchor_class_names,
+        anchor_text: anchorInfo.anchor_text,
+        fallback_x: x,
+        fallback_y: y,
+        anchor_x_ratio,
+        anchor_y_ratio
+    };
+
+    store.updateNote(currentDragNoteId, updatedData);
 
     isDragging = false;
     currentDragNoteId = null;

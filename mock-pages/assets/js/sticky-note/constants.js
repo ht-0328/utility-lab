@@ -24,6 +24,8 @@ export const NOTE_STATUSES = {
 export const CSV_HEADERS = [
     'id', 'type', 'status', 'title', 'body', 'author',
     'x', 'y',
+    'anchor_selector', 'anchor_css_path', 'anchor_tag_name', 'anchor_id', 'anchor_class_names', 'anchor_text',
+    'anchor_x_ratio', 'anchor_y_ratio', 'fallback_x', 'fallback_y',
     'link_title_1', 'link_url_1',
     'link_title_2', 'link_url_2',
     'link_title_3', 'link_url_3',
