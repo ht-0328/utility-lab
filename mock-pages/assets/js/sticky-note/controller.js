@@ -7,6 +7,8 @@ import { startDrag, initDragAndDrop } from './drag.js';
 import { exportToCsv, importFromCsv } from './csv.js';
 import { filterNotes } from './filter.js';
 import { isSafeUrl } from './utils.js';
+import { getAnchorInfo, findAnchorElement } from './anchor.js';
+import { calculateRelativePosition, repositionAllNotes } from './position.js';
 
 let modalOverlay = null;
 let currentEditingNoteId = null;
@@ -16,6 +18,10 @@ export function initController() {
     createPanel();
     createModal();
     renderAllNotes();
+
+    window.addEventListener('resize', () => {
+        repositionAllNotes();
+    });
 }
 
 /**
@@ -328,11 +334,30 @@ function saveNote() {
         renderStickyNote(note, openEditModal, startDrag);
     } else {
         // 新規作成
-        // 画面中央付近に配置
+        // 画面中央付近に配置するが、アンカー要素を画面中央から取得する
         const x = window.scrollX + (window.innerWidth / 2) - 125;
         const y = window.scrollY + (window.innerHeight / 2) - 100;
 
-        const newNote = createNote({ type, status, title, author, body, x, y, links });
+        const clientX = window.innerWidth / 2;
+        const clientY = window.innerHeight / 2;
+
+        const anchorInfo = getAnchorInfo(clientX, clientY, x, y);
+        const targetElement = findAnchorElement(anchorInfo);
+        const { anchor_x_ratio, anchor_y_ratio } = calculateRelativePosition(targetElement, x, y);
+
+        const newNote = createNote({
+            type, status, title, author, body, x, y, links,
+            anchor_selector: anchorInfo.anchor_selector,
+            anchor_css_path: anchorInfo.anchor_css_path,
+            anchor_tag_name: anchorInfo.anchor_tag_name,
+            anchor_id: anchorInfo.anchor_id,
+            anchor_class_names: anchorInfo.anchor_class_names,
+            anchor_text: anchorInfo.anchor_text,
+            fallback_x: x,
+            fallback_y: y,
+            anchor_x_ratio,
+            anchor_y_ratio
+        });
         store.addNote(newNote);
         renderStickyNote(newNote, openEditModal, startDrag);
     }

@@ -1,6 +1,7 @@
 // renderer.js
 import { escapeHtml, formatDate } from './utils.js';
 import { NOTE_TYPES, NOTE_STATUSES } from './constants.js';
+import { calculateAbsolutePosition } from './position.js';
 
 /**
  * 画面上の付箋要素を作成・更新する
@@ -28,8 +29,11 @@ export function renderStickyNote(note, onEdit, onDragStart) {
     const statusObj = NOTE_STATUSES[note.status] || NOTE_STATUSES.TODO;
 
     el.className = `sticky-note ${typeObj.className}`;
-    el.style.left = `${note.x}px`;
-    el.style.top = `${note.y}px`;
+
+    // アンカー情報から現在の正しい絶対座標を計算して配置する
+    const { x, y } = calculateAbsolutePosition(note);
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
 
     let linksHtml = '';
     if (note.links && note.links.length > 0) {
